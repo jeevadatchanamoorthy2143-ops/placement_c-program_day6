@@ -1,0 +1,44 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int main()
+{
+    char *str;
+    int n, v = 0, c = 0;
+
+    printf("Enter maximum string size: ");
+    scanf("%d", &n);
+
+    if(n <= 0)
+        return 1;
+
+    str = malloc(n * sizeof(char));
+
+    if(str == NULL)
+        return 1;
+
+    printf("Enter a string: ");
+    scanf("%99s", str);
+
+    for(char *p = str; *p != '\0'; p++)
+    {
+        if(isalpha((unsigned char)*p))
+        {
+            char ch = tolower((unsigned char)*p);
+
+            if(ch == 'a' || ch == 'e' || ch == 'i' ||
+               ch == 'o' || ch == 'u')
+                v++;
+            else
+                c++;
+        }
+    }
+
+    printf("Vowels = %d\n", v);
+    printf("Consonants = %d", c);
+
+    free(str);
+
+    return 0;
+}
